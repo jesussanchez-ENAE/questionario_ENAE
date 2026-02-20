@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué rol de Logística y Operaciones eres? | ENAE</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --enae-red: #A42641;
+            --enae-dark: #2C2C2C;
+            --enae-gray: #4D4D4D;
+            --enae-light: #F4F6F8;
+            --white: #FFFFFF;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: var(--enae-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--enae-red);
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-weight: 400;
+            color: var(--enae-dark);
+            font-size: 1rem;
+            letter-spacing: 0;
+            margin-left: 0.5rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--enae-dark);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            text-align: center;
+            background: linear-gradient(90deg, var(--enae-dark) 0%, var(--enae-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--enae-gray);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: var(--enae-light);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            display: none; /* Hidden on intro */
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #A42641 0%, #d43b59 100%);
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 10px;
+        }
+
+        /* Question Text */
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: left;
+            color: var(--enae-dark);
+        }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .option-btn {
+            background-color: var(--white);
+            border: 2px solid var(--enae-light);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            font-size: 1.1rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--enae-gray);
+            text-align: left;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            border-color: var(--enae-red);
+            background-color: rgba(164, 38, 65, 0.03);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(164, 38, 65, 0.1);
+            color: var(--enae-dark);
+        }
+
+        .option-btn.selected {
+            border-color: var(--enae-red);
+            background-color: var(--enae-red);
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--enae-red);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 4px 15px rgba(164, 38, 65, 0.3);
+            margin-top: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #8a1d34;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(164, 38, 65, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            align-items: center;
+        }
+
+        .btn-secondary {
+            background: none;
+            border: none;
+            color: var(--enae-gray);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+            text-decoration: underline;
+        }
+
+        .btn-secondary:hover {
+            color: var(--enae-red);
+        }
+        
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Results Section */
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .result-role {
+            font-size: 2rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            color: var(--enae-red);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .result-desc {
+            font-size: 1.1rem;
+            color: var(--enae-gray);
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        .master-recommendation {
+            background: rgba(164, 38, 65, 0.05);
+            border-left: 4px solid var(--enae-red);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 2rem;
+        }
+
+        .master-recommendation h3 {
+            font-size: 1.2rem;
+            color: var(--enae-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .master-recommendation p {
+            text-align: left;
+            margin-bottom: 0;
+            font-size: 1rem;
+        }
+
+        .action-container {
+            text-align: center;
+        }
+
+        /* Floating Shapes for Background */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: #A42641;
+            top: -100px;
+            right: -100px;
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: #e0e0e0;
+            bottom: -150px;
+            left: -150px;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 2rem 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="https://enae.es" target="_blank" class="logo">ENAE <span>Business School</span></a>
+    </header>
+
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <main class="container">
+        <div class="card">
+            
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Intro Section -->
+            <section id="intro" class="section active">
+                <h1>Descubre tu Rol en Logística y Operaciones</h1>
+                <p>El ecosistema global necesita líderes capaces de gestionar la complejidad de las cadenas de suministro modernas. ¿Eres un estratega, un negociador, un analista de datos o un maestro de la eficiencia? Responde a estas 6 situaciones y descubre en qué área destacarías, junto con el programa de Máster de ENAE que impulsará tu carrera.</p>
+                <div style="text-align: center;">
+                    <button class="btn-primary" onclick="startTest()">Comenzar el Test</button>
+                </div>
+            </section>
+
+            <!-- Question Section -->
+            <section id="question-container" class="section">
+                <div id="question-text" class="question-text">
+                    <!-- Text injected via JS -->
+                </div>
+                <div id="options-grid" class="options-grid">
+                    <!-- Buttons injected via JS -->
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn-secondary" id="btn-prev" onclick="prevQuestion()" style="visibility: hidden;">&larr; Anterior</button>
+                    <span id="question-counter" style="color: var(--enae-gray); font-weight: 500; font-size: 0.9rem;">1 / 6</span>
+                    <button class="btn-primary btn-disabled" id="btn-next" onclick="nextQuestion()">Siguiente &rarr;</button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results" class="section">
+                <div class="result-icon" id="result-icon">🎯</div>
+                <h2 style="text-align: center; font-size: 1.2rem; color: var(--enae-gray);">Tu perfil encaja como:</h2>
+                <div class="result-role" id="result-role">Estratega de Supply Chain</div>
+                <p class="result-desc" id="result-desc">Tienes una visión global y te enfocas en diseñar la red logística perfecta conectando proveedores, fabricantes y clientes a nivel mundial.</p>
+                
+                <div class="master-recommendation">
+                    <h3>Máster Recomendado</h3>
+                    <p id="result-master"><strong>Máster Universitario en Logística y Dirección de Operaciones</strong><br>Adquiere las competencias para promover estrategias eficaces y liderar la Supply Chain global.</p>
+                </div>
+
+                <div class="action-container">
+                    <a href="https://www.enae.es" target="_blank" class="btn-primary" id="btn-master-link">Descubrir el Máster</a>
+                    <br><br>
+                    <button class="btn-secondary" onclick="restartTest()">Volver a hacer el test</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // Test Data
+        const questions = [
+            {
+                question: "Cuando te enfrentas a un gran proyecto, ¿qué prefieres hacer?",
+                options: [
+                    { text: "Diseñar la estrategia global y ver el 'Big Picture'.", role: "SCM" },
+                    { text: "Coordinar que los equipos y las máquinas funcionen a tiempo.", role: "OPS" },
+                    { text: "Buscar los mejores proveedores y negociar precios.", role: "PROC" },
+                    { text: "Medir los datos de rendimiento para encontrar mejoras ocultas.", role: "DATA" }
+                ]
+            },
+            {
+                question: "Se retrasa un envío crítico de mercancía. ¿Cuál es tu primera reacción?",
+                options: [
+                    { text: "Analizar el impacto en toda la cadena de suministro.", role: "SCM" },
+                    { text: "Ajustar el cronograma de producción y buscar alternativas rápidas.", role: "OPS" },
+                    { text: "Llamar al proveedor para renegociar condiciones y exigir soluciones.", role: "PROC" },
+                    { text: "Revisar el sistema (ERP) para auditar qué falló y prever futuros retrasos.", role: "DATA" }
+                ]
+            },
+            {
+                question: "¿Qué herramienta prefieres tener en tu día a día?",
+                options: [
+                    { text: "Un mapa interactivo con flujos globales de mercancías.", role: "SCM" },
+                    { text: "Un cronograma de operaciones en planta (Gantt/Lean).", role: "OPS" },
+                    { text: "Contratos, presupuestos y cotizaciones de múltiples partners.", role: "PROC" },
+                    { text: "Un dashboard de BI (PowerBI/Tableau) con analítica avanzada.", role: "DATA" }
+                ]
+            },
+            {
+                question: "¿Qué factor consideras más importante para el éxito de una empresa moderna?",
+                options: [
+                    { text: "La sostenibilidad y la resiliencia integral de la red de distribución.", role: "SCM" },
+                    { text: "La eficiencia, calidad técnica y la reducción total de mermas.", role: "OPS" },
+                    { text: "El ahorro estratégico de costes y las relaciones sólidas a largo plazo.", role: "PROC" },
+                    { text: "La digitalización, la automatización y la predicción de la demanda basada en IA.", role: "DATA" }
+                ]
+            },
+            {
+                question: "En una reunión de directivos, tu principal aporte suele ser...",
+                options: [
+                    { text: "Sugerir la apertura de nuevas rutas internacionales o centros logísticos.", role: "SCM" },
+                    { text: "Presentar una nueva metodología de trabajo para fabricar más con menos recursos.", role: "OPS" },
+                    { text: "Proponer compras consolidadas por volumen para reducir el gasto anual.", role: "PROC" },
+                    { text: "Mostrar el comportamiento del e-commerce y cómo cambiarán los picos de ventas.", role: "DATA" }
+                ]
+            },
+            {
+                question: "¿Cuál de estos retos te parece más estimulante?",
+                options: [
+                    { text: "Diseñar la logística inversa de devoluciones para todo un continente.", role: "SCM" },
+                    { text: "Liderar el cambio hacia un modelo de 'Just-in-Time' en una fábrica.", role: "OPS" },
+                    { text: "Asegurar la disponibilidad de materiales críticos importados desde Asia.", role: "PROC" },
+                    { text: "Implementar Blockchain o Robótica automatizada en el gran almacén.", role: "DATA" }
+                ]
+            }
+        ];
+
+        // Roles definitions and Results Mapping
+        const rolesData = {
+            "SCM": {
+                title: "Estratega de Supply Chain (Supply Chain Manager)",
+                icon: "🌍",
+                desc: "Tienes una visión global y estratégica. Te apasiona diseñar la red logística perfecta, conectando proveedores, fabricantes y clientes a nivel mundial, siempre priorizando la sostenibilidad y la resiliencia en entornos complejos.",
+                master: "<strong>Máster Universitario en Logística y Dirección de Operaciones</strong><br>Adquiere las competencias para evaluar, planificar y diseñar estrategias innovadoras y liderar la Supply Chain global.",
+                link: "https://www.enae.es/masteres/master-logistica-direccion-operaciones"
+            },
+            "OPS": {
+                title: "Director/a de Operaciones (COO / Plant Manager)",
+                icon: "⚙️",
+                desc: "Eres el motor de la empresa. Tu enfoque está en la eficiencia, el Lean Management y la calidad total. Disfrutas coordinando equipos, optimizando procesos de producción y asegurando que los engranajes funcionen sin problemas.",
+                master: "<strong>Máster Universitario en Logística y Dirección de Operaciones</strong><br>Domina la planificación de la producción, gestión de mantenimiento y el flujo de materiales con metodologías Lean.",
+                link: "https://www.enae.es/masteres/master-logistica-direccion-operaciones" // Both SCM and OPS often map to the main Master, we can use the same link but highlight different aspects.
+            },
+            "PROC": {
+                title: "Negociador Estratégico (Responsable de Compras)",
+                icon: "🤝",
+                desc: "Tienes habilidades innatas para la negociación y las relaciones interpersonales. Tu fuerte es asegurar el abastecimiento al mejor coste, gestionar el riesgo internacional y construir alianzas sólidas con proveedores globales.",
+                master: "<strong>Máster Universitario en Logística y Dirección de Operaciones</strong><br>Especialízate en aprovisionamiento, gestión de compras y contratación en mercados nacionales e internacionales.",
+                link: "https://www.enae.es/masteres/master-logistica-direccion-operaciones"
+            },
+            "DATA": {
+                title: "Analista de Logística e Innovador Tecnológico",
+                icon: "💻",
+                desc: "Los datos son tu idioma. Te enfocas en la digitalización, la analítica y prever tendencias (e-commerce). Solucionas problemas aplicando tecnologías como IA, Big Data o Blockchain para revolucionar la gestión logística.",
+                master: "<strong>International Online Master in Supply Chain Management and Logistics</strong> (o áreas afines de ENAE)<br>Combina la analítica de negocios y tecnologías aplicadas para liderar la evolución técnica de la logística moderna.",
+                link: "https://www.enae.es" // Generic link or specific if available
+            }
+        };
+
+        // State
+        let currentQuestion = 0;
+        let answers = []; // Stores selected options
+
+        // DOM Elements
+        const introSec = document.getElementById('intro');
+        const questionSec = document.getElementById('question-container');
+        const resultsSec = document.getElementById('results');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const questionText = document.getElementById('question-text');
+        const optionsGrid = document.getElementById('options-grid');
+        const btnNext = document.getElementById('btn-next');
+        const btnPrev = document.getElementById('btn-prev');
+        const questionCounter = document.getElementById('question-counter');
+
+        function startTest() {
+            introSec.classList.remove('active');
+            setTimeout(() => {
+                progressContainer.style.display = 'block';
+                questionSec.classList.add('active');
+                loadQuestion();
+            }, 500);
+        }
+
+        function loadQuestion() {
+            // Update counter and progress
+            questionCounter.innerText = `${currentQuestion + 1} / ${questions.length}`;
+            const progress = ((currentQuestion) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Setup buttons visibility
+            btnPrev.style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+            
+            // Check if answer exists for this question
+            const savedAnswerIndex = answers[currentQuestion] !== undefined ? answers[currentQuestion] : -1;
+            
+            if (savedAnswerIndex !== -1) {
+                btnNext.classList.remove('btn-disabled');
+            } else {
+                btnNext.classList.add('btn-disabled');
+            }
+
+            // Load Content
+            const q = questions[currentQuestion];
+            questionText.innerText = q.question;
+            
+            optionsGrid.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                if (index === savedAnswerIndex) {
+                    btn.classList.add('selected');
+                }
+                btn.innerText = opt.text;
+                btn.onclick = () => selectOption(index);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function selectOption(index) {
+            answers[currentQuestion] = index;
+            // Visual update
+            const buttons = optionsGrid.querySelectorAll('.option-btn');
+            buttons.forEach(b => b.classList.remove('selected'));
+            buttons[index].classList.add('selected');
+            
+            // Enable next
+            btnNext.classList.remove('btn-disabled');
+            
+            // Auto advance after short delay (optional, UX decision)
+            setTimeout(() => nextQuestion(), 400);
+        }
+
+        function nextQuestion() {
+            if (answers[currentQuestion] === undefined) return;
+
+            if (currentQuestion < questions.length - 1) {
+                questionSec.style.opacity = '0';
+                setTimeout(() => {
+                    currentQuestion++;
+                    loadQuestion();
+                    questionSec.style.opacity = '1';
+                }, 300);
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                questionSec.style.opacity = '0';
+                setTimeout(() => {
+                    currentQuestion--;
+                    loadQuestion();
+                    questionSec.style.opacity = '1';
+                }, 300);
+            }
+        }
+
+        function calculateResult() {
+            // Count roles
+            const scores = { "SCM": 0, "OPS": 0, "PROC": 0, "DATA": 0 };
+            
+            answers.forEach((respIndex, qIndex) => {
+                const role = questions[qIndex].options[respIndex].role;
+                scores[role]++;
+            });
+
+            // Find max
+            let maxRole = "SCM";
+            let maxScore = -1;
+            
+            for (const [r, score] of Object.entries(scores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    maxRole = r;
+                }
+            }
+            
+            return maxRole;
+        }
+
+        function showResults() {
+            progressBar.style.width = '100%';
+            questionSec.classList.remove('active');
+            
+            const winningRoleKey = calculateResult();
+            const resultData = rolesData[winningRoleKey];
+
+            document.getElementById('result-icon').innerText = resultData.icon;
+            document.getElementById('result-role').innerText = resultData.title;
+            document.getElementById('result-desc').innerText = resultData.desc;
+            document.getElementById('result-master').innerHTML = resultData.master;
+            document.getElementById('btn-master-link').href = resultData.link;
+
+            setTimeout(() => {
+                progressContainer.style.display = 'none';
+                resultsSec.classList.add('active');
+            }, 500);
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            answers = [];
+            resultsSec.classList.remove('active');
+            
+            setTimeout(() => {
+                introSec.classList.add('active');
+                progressBar.style.width = '0%';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
